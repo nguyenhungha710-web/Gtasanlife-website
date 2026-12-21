@@ -3,7 +3,7 @@
 @media(max-width:850px){.topbar{padding:0 5vw}.nav{gap:15px}.nav a{font-size:9px}.nav-cta{padding:13px;font-size:9px}.section{padding:80px 7vw}.hero{padding:0 7vw}.hero-stamp{right:7vw}.feature-card{min-height:280px}}
 @media(max-width:650px){.topbar{height:70px}.menu-toggle{display:block;margin-left:auto;margin-right:18px}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#101114;padding:20px 7vw;flex-direction:column;gap:20px;border-bottom:1px solid #ffffff20}.nav.open{display:flex}.nav a{font-size:12px}.nav-cta{font-size:8px;padding:12px 10px}.hero{height:690px;min-height:0;background-position:60% center}.hero h1{font-size:65px}.hero-copy{font-size:12px;max-width:300px}.hero-stamp{bottom:75px;right:7vw}.hero-bottom{font-size:7px}.about-grid{grid-template-columns:1fr;gap:25px}.section-heading{display:block}.section-heading p{margin-top:12px}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:260px}.join{grid-template-columns:1fr}.join-panel{padding:30px 22px}.join-side{padding:50px 0 10px}.news-grid{grid-template-columns:1fr}.footer{flex-direction:column;text-align:center}.footer p{line-height:1.6}.section h2{font-size:52px}}
 body {
-    background-image: url('./background1.png.png');
+    background-image: url('./Background1.png.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
