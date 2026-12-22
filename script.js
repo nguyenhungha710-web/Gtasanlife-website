@@ -1,4 +1,4 @@
-alert("GTASanlife JavaScript đã chạy!");
+
 const supabaseClient = window.supabase.createClient(
   "https://ipreuosixfzxfutxujxy.supabase.co",
   "sb_publishable_XtFYL3KZpOZEI5UZc6mVQw_eleHCm5F"
