@@ -1,5 +1,5 @@
 const supabaseClient = window.supabase.createClient(
-  "https://ipreuosixfzxfutxujxy.supabase.co/rest/v1/",
+  "https://ipreuosixfzxfutxujxy.supabase.co",
   "sb_publishable_XtFYL3KZpOZEI5UZc6mVQw_eleHCm5F"
 );
 const toggle = document.querySelector(".menu-toggle");
