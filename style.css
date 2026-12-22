@@ -9,3 +9,103 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
+
+/* =====================================
+   GTASANLIFE - ANIMATION EFFECTS
+===================================== */
+
+/* 1. Chuyển cảnh khi mở website */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    animation: pageEnter 0.8s ease-out;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 2. Hiệu ứng menu khi di chuột */
+nav a {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffcc00;
+    transform: translateY(-4px);
+    text-shadow: 0 0 12px rgba(255, 204, 0, 0.7);
+}
+
+/* 3. Hiệu ứng nút */
+button,
+.nav-cta {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+    cursor: pointer;
+}
+
+button:hover,
+.nav-cta:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 8px 22px rgba(255, 204, 0, 0.25);
+}
+
+button:active,
+.nav-cta:active {
+    transform: scale(0.96);
+}
+
+/* 4. Hiệu ứng thẻ nội dung */
+.card,
+.news-card,
+.feature-card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.card:hover,
+.news-card:hover,
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 5. Hiệu ứng ảnh */
+img {
+    transition: transform 0.4s ease;
+}
+
+img:hover {
+    transform: scale(1.04);
+}
+
+/* 6. Hiệu ứng focus cho người dùng bàn phím */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #ffcc00;
+    outline-offset: 4px;
+}
+
+/* 7. Hỗ trợ người dùng giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
