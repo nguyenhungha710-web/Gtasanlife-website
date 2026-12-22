@@ -120,13 +120,17 @@ document.getElementById("accountForm").addEventListener("submit", async e => {
   message.textContent = "Đang xử lý...";
 
   let result;
-
-  if (accountMode === "register") {
-    result = await supabaseClient.auth.signUp({
-      email,
-      password
-    });
-  } else {
+if (accountMode === "register") {
+  result = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo:
+        "https://nguyenhungha710-web.github.io/Gtasanlife-website/"
+    }
+  });
+}
+ else {
     result = await supabaseClient.auth.signInWithPassword({
       email,
       password
