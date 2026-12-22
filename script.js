@@ -4,6 +4,9 @@ const supabaseClient = window.supabase.createClient(
   "sb_publishable_XtFYL3KZpOZEI5UZc6mVQw_eleHCm5F"
 );
 
+const SITE_URL =
+  "https://nguyenhungha710-web.github.io/Gtasanlife-website/";
+
 // MENU ĐIỆN THOẠI
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
@@ -22,7 +25,7 @@ if (toggle && nav) {
   });
 }
 
-// TẠO GIAO DIỆN ĐĂNG NHẬP
+// GIAO DIỆN TÀI KHOẢN
 const accountStyle = document.createElement("style");
 accountStyle.textContent = `
 .account-modal {
@@ -63,6 +66,7 @@ accountStyle.textContent = `
 `;
 document.head.appendChild(accountStyle);
 
+// TẠO CỬA SỔ
 const modal = document.createElement("div");
 modal.className = "account-modal";
 modal.innerHTML = `
@@ -91,9 +95,11 @@ function openAccount(mode) {
   accountMode = mode;
   document.getElementById("accountTitle").textContent =
     mode === "login" ? "ĐĂNG NHẬP" : "TẠO TÀI KHOẢN";
+
   document.getElementById("accountMessage").textContent = "";
   document.getElementById("accountPassword").autocomplete =
     mode === "login" ? "current-password" : "new-password";
+
   modal.style.display = "flex";
 }
 
@@ -116,41 +122,51 @@ document.getElementById("accountForm").addEventListener("submit", async e => {
   const email = document.getElementById("accountEmail").value.trim();
   const password = document.getElementById("accountPassword").value;
   const message = document.getElementById("accountMessage");
+  const submitButton = e.submitter;
 
   message.textContent = "Đang xử lý...";
+  if (submitButton) submitButton.disabled = true;
 
-  let result;
-if (accountMode === "register") {
-  result = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo:
-        "https://nguyenhungha710-web.github.io/Gtasanlife-website/"
+  try {
+    let result;
+
+    if (accountMode === "register") {
+      result = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: SITE_URL
+        }
+      });
+    } else {
+      result = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
     }
-  });
-}
- else {
-    result = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-  }
 
-  if (result.error) {
-    message.textContent = "Lỗi: " + result.error.message;
-    return;
-  }
+    if (result.error) {
+      message.textContent = "Lỗi: " + result.error.message;
+      return;
+    }
 
-  if (accountMode === "register" && !result.data.session) {
-    message.textContent =
-      "Đăng ký thành công! Hãy kiểm tra email để xác nhận tài khoản.";
-    return;
-  }
+    if (accountMode === "register" && !result.data.session) {
+      message.textContent =
+        "Đăng ký thành công! Hãy kiểm tra email để xác nhận tài khoản.";
+      return;
+    }
 
-  message.textContent = "Đăng nhập thành công!";
-  modal.style.display = "none";
-  updateAccount(result.data.user);
+    message.textContent = "Đăng nhập thành công!";
+    modal.style.display = "none";
+    updateAccount(result.data.user);
+
+  } catch (error) {
+    console.error("Account error:", error);
+    message.textContent = "Có lỗi xảy ra: " + error.message;
+
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
 });
 
 // HIỂN THỊ TRẠNG THÁI TÀI KHOẢN
@@ -170,24 +186,24 @@ function updateAccount(user) {
 
     logout.addEventListener("click", async () => {
       const { error } = await supabaseClient.auth.signOut();
+
       if (error) {
         alert(error.message);
         return;
       }
+
       updateAccount(null);
     });
 
     actions.append(info, logout);
+
   } else {
     const login = document.createElement("button");
     login.textContent = "ĐĂNG NHẬP";
-    login.id = "loginBtn";
+    login.addEventListener("click", () => openAccount("login"));
 
     const register = document.createElement("button");
     register.textContent = "ĐĂNG KÝ";
-    register.id = "registerBtn";
-
-    login.addEventListener("click", () => openAccount("login"));
     register.addEventListener("click", () => openAccount("register"));
 
     actions.append(login, register);
